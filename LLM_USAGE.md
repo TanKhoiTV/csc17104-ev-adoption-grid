@@ -588,16 +588,16 @@ and their narrative hold up against the course rubric.
 ## Sessions not yet written up
 
 Rule 4 says log the same day. That was not done for the week before submission, so the gap is listed rather than
-papered over. These sessions produced repository content. Dat's entries (007–011) now cover the work he directed;
+papered over. These sessions produced repository content. Dat's entries (D-007–D-011) now cover the work he directed;
 Khoi's entries for the remaining items are still pending:
 
-| Window | Artifacts | Status |
-| --- | --- | --- |
-| 2026-11-20 → 11-23 | ADR files, CONTRIBUTING.md, notebook skeletons (#31/#32/#33/#35/#36) | ✅ Logged — Entry D-007 (Dat) |
-| 2026-11-21 → 11-23 | Q1 notebook section (#40), notebook skeleton (#36) | ✅ Logged — Entries D-007, D-009 (Dat) |
-| 2026-11-24 → 11-26 | `prepare_data.py` (#38), SPECIFICATION §9 reconciliation (#42), Q2/Q3/Q4 commits (#43/#44/#48) | ✅ Logged — Entries D-008, D-009, D-011 (Dat); Khoi's implementation entries still pending |
-| 2026-11-27 → 11-28 | README + ADR index (#46), proposal (#47), slides + `figures.py` (#49) | ✅ Reviewed — Entry D-010 (Dat); Khoi's implementation entries still pending |
-| 2026-11-29 | Q3 cache fix (#48), Q2/Q4 prose, reviews, LLM log update | ✅ Logged — Entries D-010, D-011 (Dat) |
+| Window | Artifacts | Dat | Khoi |
+| --- | --- | --- | --- |
+| 2026-11-20 → 11-23 | ADR files, CONTRIBUTING.md, notebook skeletons (#31/#32/#33/#35/#36) | ✅ Logged — Entry D-007 | — (outside #29 scope) |
+| 2026-11-21 → 11-23 | Q1 notebook section (#40), notebook skeleton (#36) | ✅ Logged — Entries D-007, D-009 | — (outside #29 scope) |
+| 2026-11-24 → 11-26 | `prepare_data.py` (#38), SPECIFICATION §9 reconciliation (#42), Q2/Q3/Q4 commits (#43/#44/#48) | ✅ Logged — Entries D-008, D-009, D-011 | Khoi: not logged (outside #29 scope) |
+| 2026-11-27 → 11-28 | README + ADR index (#46), proposal (#47), slides + `figures.py` (#49) | ✅ Reviewed — Entry D-010 | Khoi: not logged (outside #29 scope) |
+| 2026-11-29 | Q3 cache fix (#48), Q2/Q4 prose, reviews, LLM log update | ✅ Logged — Entries D-010, D-011 | Khoi: not logged (outside #29 scope) |
 
 Each is to be written by the member who directed it, in the format above. The assistant did not reconstruct them
 from commit messages: *"what was asked"* cannot be recovered from a diff, and guessing it would make the log worth
