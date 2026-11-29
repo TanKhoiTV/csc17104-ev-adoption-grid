@@ -39,7 +39,7 @@ Results only — the interpretations live in the notebooks, where the authors de
 | --- | --- | --- | --- |
 | **Q1** | Spearman ρ ≥ 0.7857 in magnitude **and** bootstrap 95 % CI excluding 0, n = 7 | ρ = −0.5714, exact permutation p = 0.2000, CI [−1.0000, 0.3725] | **Not met** — indistinguishable from zero; the sign is negative, opposite to H1 |
 | **Q2** | Test RMSE at least 1.0 pp below the persistence baseline (7.2423 pp → ≤ 6.2423 pp) | Pooled Ridge 9.5196 pp; country-dummy Ridge 9.2175 pp; HistGradientBoosting 13.68 pp | **Not met** — no model beat persistence |
-| **Q3** | Charging coefficient positive, CI excluding 0, **conditional** on lead/lag not detecting reverse causality | Not yet computed | **Not started** (#22) |
+| **Q3** | Charging coefficient positive, CI excluding 0, **conditional** on lead/lag not detecting reverse causality | Lag coef 21.5670, clustered CI [14.8538, 28.2802], studentized wild-cluster CI [12.1221, 31.0119], n = 64 (6 countries, 2024 after a 1-year lag); lead diagnostic significant (clustered p = 0.0000, wild-cluster bootstrap p = 0.0290) | **Undetermined** — the rule requires the lead to be insignificant and it is not, so the panel cannot separate direction |
 | **Q4** | Report a band, not a point, over a pre-declared assumption set | 2024 band 0.4204 / 0.6245 / 0.8647 Mt CO₂ avoided (min/median/max) = 0.109 % / 0.161 % / 0.223 % of national CO₂; joint assumption envelope 0.3174–0.9196 Mt | **Computed** |
 
 Two failures are reported as results rather than buried. A rule fixed in advance that
@@ -54,8 +54,15 @@ then fails is evidence; a rule chosen after seeing the data is not.
      Q4 (Khôi):
 -->
 
-**Status of this table.** Q1's numbers come from PR #40, Q2's from PR #43 and Q4's from
-PR #44; Q3 is unimplemented. The table will be finalised once all four are merged.
+**Status of this table.** Q1's numbers come from PR #40, Q2's from PR #43, Q3's from
+PR #48 and Q4's from PR #44; all four are merged, so the table is final.
+
+One caveat on Q3, recorded because it is the kind of thing the Q&A will probe: the
+lead wild-cluster bootstrap p is 0.0290 in the notebook's stored run and 0.0430 on a
+second machine. The gap is the discreteness of the test — with six clusters the
+Rademacher bootstrap can only take 2⁶ = 64 distinct weight vectors, so p moves in
+steps of about 0.016. Both values are below 0.05 and the verdict is the same either
+way, so the stored p should be quoted as "just under 0.05", never as an exact number.
 
 ## Data
 
