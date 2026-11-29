@@ -15,7 +15,12 @@ individually; anything that shaped the project is.
 blur. **Two owners:** an entry is written by the member who directed the work, and the format below is
 self-contained, so the second owner adds entries without editing anyone else's.
 
-## Entry 011 — 2026-11-29 — Q3: charging density vs adoption, and owning the verdict flip (PR #48)
+**Per-member numbering.** Entries are numbered independently by each member (D-003…D-011 for Dat,
+K-001…K-005 for Khoi) so the two numbering sequences never collide. Within each member's block, entries
+are reverse-chronological (newest first). Cross-references use the owner prefix (e.g. Entry D-006,
+Entry K-004).
+
+## Entry D-011 — 2026-11-29 — Q3: charging density vs adoption, and owning the verdict flip (PR #48)
 
 **Owner:** Dat
 **Tool:** OpenCode · model `deepseek-v4.1-flash-free`, reasoning effort high.
@@ -77,7 +82,7 @@ nothing was merged.
 
 ---
 
-## Entry 010 — 2026-11-29 — Independent review of six open PRs (#43, #44, #45, #46, #47, #49)
+## Entry D-010 — 2026-11-29 — Independent review of six open PRs (#43, #44, #45, #46, #47, #49)
 
 **Owner:** Dat
 **Tool:** OpenCode · model `deepseek-v4.1-flash-free`, reasoning effort high.
@@ -95,7 +100,7 @@ outputs, checking every brief §3/§4 claim, and posting APPROVE or CHANGES_REQU
 | #45 repo structure | APPROVED 2026-11-27 | Output hashes unchanged (`D742524F…` / `7F8A6885…`); `git mv` for `prepare_data.py` → `src/` and `environment.yml`; ADR-003 D.1 now names `data/raw/`; `conda activate min_ds-env` matches `name:` in the yml; atomic write leaves no `.tmp` on injected failure; `python -O` still fails closed; `ruff check` clean. |
 | #46 README | APPROVED 2026-11-27 | Brief §4 checklist complete; EDGAR is open (CC BY 4.0) and only IEA is gated; "48 entities" corrected to 62 sales share / 48 stock share; key-findings table states the computed result, the pre-registered threshold and the verdict. |
 | #47 proposal | APPROVED 2026-11-27, re-approved 2026-11-29 | Brief §4 checklist complete; re-derived 0.6245 / 24.7 = 2.53% ("a fortieth"), bar 6.2423 pp, dummy gain 0.3021 pp; §6 "What did not go to plan" and §8 scope/future work verified; PDF 4 pages with the regeneration command in the header. The first review was dismissed when the PR was rebased onto `main`; re-approved after confirming the head content was unchanged. |
-| #49 slides | APPROVED with notes 2026-11-28 | 19 pages (14 presented + 5 appendix), 720 × 405 pt = 16:9; Vietnamese names render; headline numbers ρ −0.5714, 7.2423, 21.513, 0.4204, 16.17 present; `figures.py` ruff-clean and asserts pass; slide 4 spine; Q1/Q2/Q4/appendix structure verified. Flagged Q3 staleness: F3 and appendix A3 still use the percentile CI [15.2544, 27.7714] and lead p = 0.0001; after #48 they should use studentized [11.7443, 31.2814] and bootstrap p = 0.1870, and the decision-table row must move from "undetermined" to "contributes". |
+| #49 slides | APPROVED with notes 2026-11-28 | 19 pages (14 presented + 5 appendix), 720 × 405 pt = 16:9; Vietnamese names render; headline numbers ρ −0.5714, 7.2423, 21.513, 0.4204, 16.17 present; `figures.py` ruff-clean and asserts pass; slide 4 spine; Q1/Q2/Q4/appendix structure verified. Flagged Q3 staleness: F3 and appendix A3 used the percentile CI [15.2544, 27.7714] and lead p = 0.0001. Superseded by Entry D-011: the cache fix (commit d07d9ca) moved the lead bootstrap p to 0.0290 and the verdict back to "Khong xac dinh" (undetermined), which matches the deck's existing wording. No slide change needed. |
 | #44 Q4 | APPROVED 2026-11-29 | 2024 band 0.4204 / 0.6245 / 0.8647 Mt = 0.109 / 0.161 / 0.223%; joint envelope 0.3174 / 0.6078 / 0.9196 Mt = 0.082 / 0.157 / 0.238%; counterfactual 16.17–33.26 Mt = 4.18–8.59%; "2.6% of potential" = 0.6245 / 24.7 = 2.53%; ADR-008 D.4 factors labelled data vs assumption; road = 100% explicit ceiling; base-rate critique (17.0% vs 9.4% sales, 4.6% vs 2.6% stock in 2024; ~22:1 fleet ratio → ~12× more electric bikes); intensity 1.81× vs 1.60×. |
 
 **Where the AI was wrong, and what caught it.**
@@ -121,7 +126,7 @@ he owns.
 
 ---
 
-## Entry 009 — 2026-11-27 — Q1: transport share vs adoption pace (PR #40)
+## Entry D-009 — 2026-11-27 — Q1: transport share vs adoption pace (PR #40)
 
 **Owner:** Dat
 **Tool:** OpenCode · model `deepseek-v4.1-flash-free`, reasoning effort high.
@@ -170,7 +175,7 @@ independently reproduced; nothing was merged without Khoi's approval.
 
 ---
 
-## Entry 008 — 2026-11-24 — `prepare_data.py`: implementing the ADR-003 contract (PR #38)
+## Entry D-008 — 2026-11-24 — `prepare_data.py`: implementing the ADR-003 contract (PR #38)
 
 **Owner:** Dat
 **Tool:** OpenCode · model `deepseek-v4.1-flash-free`, reasoning effort high.
@@ -215,14 +220,14 @@ changed without amending ADR-003 first; no notebook was run (the script is the d
 
 ---
 
-## Entry 007 — 2026-11-23 — ADR files, CONTRIBUTING.md, and notebook skeletons (PRs #31/#32/#33/#35/#36)
+## Entry D-007 — 2026-11-23 — ADR files, CONTRIBUTING.md, and notebook skeletons (PRs #31/#32/#33/#35/#36)
 
 **Owner:** Dat
 **Tool:** OpenCode · model `deepseek-v4.1-flash-free`, reasoning effort high.
 
-**Asked.** (a) Turn the ADR-005, ADR-007 and CONTRIBUTING.md drafts from Entry 005 into repository files,
+**Asked.** (a) Turn the ADR-005, ADR-007 and CONTRIBUTING.md drafts from Entry D-005 into repository files,
 apply the review revisions, and open the PRs. (b) Write ADR-003 to file after the review round recorded in
-Entry 006. (c) Create the three notebook skeletons with the section structure the brief requires. Work
+Entry D-006. (c) Create the three notebook skeletons with the section structure the brief requires. Work
 spanned 2026-11-20 (CONTRIBUTING.md) → 2026-11-23 (ADRs and skeletons).
 
 **Produced and how it was used.**
@@ -230,7 +235,7 @@ spanned 2026-11-20 (CONTRIBUTING.md) → 2026-11-23 (ADRs and skeletons).
 | Output | Used as | Change / verification |
 | --- | --- | --- |
 | `CONTRIBUTING.md`, PR #35 | Merged 2026-11-20 | Branch naming, Conventional Commits, PR process, merge order, five-gate review checklist, environment, language convention, authority rule. English per convention; mirrors ADR-005. |
-| ADR-003 file, PR #31 | Merged 2026-11-23 | The contract from Entry 006 written to `docs/decisions/ADR-003-conversion-method-for-csv-files.md`: 61-row EDGAR grid with the three sparse cells, 496-row IEA output, per-parameter filter, D.6 validation table, C.6 partial amendment of ADR-002 D.2. |
+| ADR-003 file, PR #31 | Merged 2026-11-23 | The contract from Entry D-006 written to `docs/decisions/ADR-003-conversion-method-for-csv-files.md`: 61-row EDGAR grid with the three sparse cells, 496-row IEA output, per-parameter filter, D.6 validation table, C.6 partial amendment of ADR-002 D.2. |
 | ADR-005 file, PR #32 | Merged 2026-11-23 | Collaboration model: branch naming, merge commits, review gate, merge order (ADRs → data → analysis → ML → integration), five-gate checklist, attribution. Vietnamese per convention. |
 | ADR-007 file, PR #33 | Merged 2026-11-23 | Working environment: conda env, three missing packages (`statsmodels=0.14`, `linearmodels=6.1`, `pyfixest=0.60`), `seaborn` 0.13.0 → 0.13.2 because pyfixest requires ≥0.13.2, setup steps, `major.minor` pinning, environment check. Vietnamese. |
 | Notebook skeletons, PR #36 | Merged 2026-11-23 | `01_collection_exploration.ipynb`, `02_analysis.ipynb`, `03_ml_question.ipynb`; Markdown section headers and empty code cells matching brief §3; Q-terms only (no M1/M2/M3); owner annotated (Dat: Q1/Q3; Khoi: Q2/Q4); `nbformat 4.5`; data loaded from `data/processed/` per ADR-003; Q3b placeholder marked deferred. |
@@ -259,7 +264,7 @@ file was touched.
 
 ---
 
-## Entry 006 — 2026-11-20 — Authoring ADR-003 (CSV contract) and ADR-004 (country sample)
+## Entry D-006 — 2026-11-20 — Authoring ADR-003 (CSV contract) and ADR-004 (country sample)
 
 **Owner:** Dat
 **Tool:** OpenCode · model `deepseek-v4.1-flash-free`, reasoning effort high.
@@ -303,7 +308,7 @@ required.
 
 ---
 
-## Entry 005 — 2026-11-11 — ADR-005, ADR-007, CONTRIBUTING.md drafts
+## Entry D-005 — 2026-11-11 — ADR-005, ADR-007, CONTRIBUTING.md drafts
 
 **Owner:** Dat
 **Tool:** OpenCode · model `beam-free`, reasoning effort high.
@@ -340,7 +345,7 @@ remain drafts pending the member's review and the switch to build mode.
 
 ---
 
-## Entry 004 — 2026-11-08 — Review of PRs #26, #27, #28 (ADR-001, ADR-008, SPECIFICATION.md)
+## Entry D-004 — 2026-11-08 — Review of PRs #26, #27, #28 (ADR-001, ADR-008, SPECIFICATION.md)
 
 **Owner:** Dat
 **Tool:** OpenCode · model `beam-free`, reasoning effort high.
@@ -372,7 +377,7 @@ member seeing the draft first.
 
 ---
 
-## Entry 003 — 2026-11-08 — ADR-002 / ADR-004 / ADR-006 review response, Q-renumbering, language restore
+## Entry D-003 — 2026-11-08 — ADR-002 / ADR-004 / ADR-006 review response, Q-renumbering, language restore
 
 **Owner:** Dat
 **Tool:** OpenCode · model `beam-free`, reasoning effort high.
@@ -413,12 +418,12 @@ the ten is traceable to a thread on #14/#15/#16.
 
 ---
 
-## Entry 005 — 2026-11-29 — board review, re-execution of Q2/Q4, merge, and the Q3 cache finding
+## Entry K-005 — 2026-11-29 — board review, re-execution of Q2/Q4, merge, and the Q3 cache finding
 
 **Owner:** Khoi
 **Tool:** Pi-Bolt (coding-agent harness) · model `deepseek-v4.1-flash` (provider `opencode-go`), reasoning effort
-high. Read from this session's `PI_MODEL` / `PI_PROVIDER` rather than inherited from Entry 003's string — the
-mistake Entry 004 records.
+high. Read from this session's `PI_MODEL` / `PI_PROVIDER` rather than inherited from Entry K-003's string — the
+mistake Entry K-004 records.
 
 **Asked.** (a) Review all open issues and PRs. (b) Re-run the notebooks that carry no stored outputs, then commit
 them. (c) Merge what is approved and make Q3 reviewable. (d) Update this log.
@@ -458,7 +463,7 @@ Every number in this entry was produced by re-running the code, not copied from 
 
 ---
 
-## Entry 004 — 2026-11-20 — review round 2: verify Dat's fixes, address Dat's review items
+## Entry K-004 — 2026-11-20 — review round 2: verify Dat's fixes, address Dat's review items
 
 **Owner:** Khoi
 **Tool:** Pi-Bolt (coding-agent harness) · model `glm-5.3` (provider `opencode-go` — id do harness báo qua biến
@@ -480,7 +485,7 @@ môi trường `PI_PROVIDER`; catalog id `opencode` là id upstream của cùng 
 
 **Where the AI was wrong, and what caught it.**
 
-1. **Entry 003 originally recorded this session's model as `deepseek-v4.1-flash`** — copied from the earlier
+1. **Entry K-003 originally recorded this session's model as `deepseek-v4.1-flash`** — copied from the earlier
    entries instead of reading the session's own environment. The actual value was `glm-5.3` (corrected in the
    same pass as this entry). Lesson: *metadata about the current session is read from the session, not
    inherited from a template.*
@@ -493,11 +498,11 @@ môi trường `PI_PROVIDER`; catalog id `opencode` là id upstream của cùng 
 
 ---
 
-## Entry 003 — 2026-11-19 — review pass on all 10 open PRs, fix commits on the four `khoi/` PRs
+## Entry K-003 — 2026-11-19 — review pass on all 10 open PRs, fix commits on the four `khoi/` PRs
 
 **Owner:** Khoi
 **Tool:** Pi-Bolt (coding-agent harness) · model `glm-5.3` (provider `opencode-go`), reasoning effort high.
-*(Model string corrected 2026-11-20 — see Entry 004.)*
+*(Model string corrected 2026-11-20 — see Entry K-004.)*
 
 **Asked.** (a) Review all 10 open PRs. (b) Verify every checkable number against the two source `.xlsx` files.
 (c) Post the reviews, then apply fix commits to the four `khoi/` PRs.
@@ -520,7 +525,7 @@ môi trường `PI_PROVIDER`; catalog id `opencode` là id upstream của cùng 
 
 ---
 
-## Entry 002 — 2026-11-07 — `SPECIFICATION.md`, `LLM_USAGE.md`, ADR-001, ADR-008
+## Entry K-002 — 2026-11-07 — `SPECIFICATION.md`, `LLM_USAGE.md`, ADR-001, ADR-008
 
 **Owner:** Khoi
 **Tool:** Pi-Bolt (coding-agent harness) · model `deepseek-v4.1-flash` (provider `opencode-go`), reasoning effort
@@ -535,7 +540,7 @@ high.
 | --- | --- | --- |
 | `ADR-001` (research topic, four questions in narrative order) | PR #26, `Closes #5` | AI drafted; member reviewed and accepted. The data limits it records were re-checked by re-reading the output of the coverage script. |
 | `ADR-008` (Q4, avoided-emissions band) | PR #27, `Closes #17` | AI drafted. One AI statement was **wrong and corrected by the AI itself in a follow-up commit** (`829e08d`): it had let Vietnam use the `2 and 3 wheelers` series inside Q1, repeating the definitional inconsistency the same ADR rejects for Q2. |
-| `SPECIFICATION.md` | PR #28, `Closes #2` | AI drafted the whole document from the ADRs. Every number in §2 and §3 (70 / 64 / 7 / 6 / 11 observations) was recomputed by hand from the ADR-004 coverage table before merging. The Q2 count was first recomputed as 84 (one lag) — **wrong, caught in review**: the two-year lag feature removes two more rows per country. Corrected to 78 (train 54 / test 24) in commit `7493e00`; see Entry 003. |
+| `SPECIFICATION.md` | PR #28, `Closes #2` | AI drafted the whole document from the ADRs. Every number in §2 and §3 (70 / 64 / 7 / 6 / 11 observations) was recomputed by hand from the ADR-004 coverage table before merging. The Q2 count was first recomputed as 84 (one lag) — **wrong, caught in review**: the two-year lag feature removes two more rows per country. Corrected to 78 (train 54 / test 24) in commit `7493e00`; see Entry K-003. |
 | Question renumbering (`M3→Q1`, `M1→Q2`, `M2→Q3`, `M2b→Q3b`) | Issues #17, #19, #21, #25 edited | AI performed the edit; member authorised it. Drafts for the other member's issues (#22, #23) were left unapplied, for that member to accept. |
 | This file | PR for #29 | AI drafted. Member reviewed. |
 
@@ -545,7 +550,7 @@ member decided each.
 
 ---
 
-## Entry 001 — 2026-11-07 — orientation, verification, licence, question redesign
+## Entry K-001 — 2026-11-07 — orientation, verification, licence, question redesign
 
 **Owner:** Khoi
 **Tool:** Pi-Bolt · model `deepseek-v4.1-flash` (provider `opencode-go`), reasoning effort high.
@@ -588,11 +593,11 @@ Khoi's entries for the remaining items are still pending:
 
 | Window | Artifacts | Status |
 | --- | --- | --- |
-| 2026-11-20 → 11-23 | ADR files, CONTRIBUTING.md, notebook skeletons (#31/#32/#33/#35/#36) | ✅ Logged — Entry 007 (Dat) |
-| 2026-11-21 → 11-23 | Q1 notebook section (#40), notebook skeleton (#36) | ✅ Logged — Entries 007, 009 (Dat) |
-| 2026-11-24 → 11-26 | `prepare_data.py` (#38), SPECIFICATION §9 reconciliation (#42), Q2/Q3/Q4 commits (#43/#44/#48) | ✅ Logged — Entries 008, 009, 011 (Dat); Khoi's implementation entries still pending |
-| 2026-11-27 → 11-28 | README + ADR index (#46), proposal (#47), slides + `figures.py` (#49) | ✅ Reviewed — Entry 010 (Dat); Khoi's implementation entries still pending |
-| 2026-11-29 | Q3 cache fix (#48), Q2/Q4 prose, reviews, LLM log update | ✅ Logged — Entries 010, 011 (Dat) |
+| 2026-11-20 → 11-23 | ADR files, CONTRIBUTING.md, notebook skeletons (#31/#32/#33/#35/#36) | ✅ Logged — Entry D-007 (Dat) |
+| 2026-11-21 → 11-23 | Q1 notebook section (#40), notebook skeleton (#36) | ✅ Logged — Entries D-007, D-009 (Dat) |
+| 2026-11-24 → 11-26 | `prepare_data.py` (#38), SPECIFICATION §9 reconciliation (#42), Q2/Q3/Q4 commits (#43/#44/#48) | ✅ Logged — Entries D-008, D-009, D-011 (Dat); Khoi's implementation entries still pending |
+| 2026-11-27 → 11-28 | README + ADR index (#46), proposal (#47), slides + `figures.py` (#49) | ✅ Reviewed — Entry D-010 (Dat); Khoi's implementation entries still pending |
+| 2026-11-29 | Q3 cache fix (#48), Q2/Q4 prose, reviews, LLM log update | ✅ Logged — Entries D-010, D-011 (Dat) |
 
 Each is to be written by the member who directed it, in the format above. The assistant did not reconstruct them
 from commit messages: *"what was asked"* cannot be recovered from a diff, and guessing it would make the log worth
@@ -601,7 +606,7 @@ less than the gap it hides.
 ## What the AI did not do
 
 - **Up to 2026-11-20, no analysis had been run.** That is no longer the state of the repository: Q1–Q4 now have
-  results (`README.md`, Key findings), and the figures in Entry 005 come from re-running the notebooks. What still
+  results (`README.md`, Key findings), and the figures in Entry K-005 come from re-running the notebooks. What still
   holds: no decision rule was changed after seeing results, and no result was edited by hand.
 - **No raw data was modified.** The two `.xlsx` files are byte-identical to the official releases, per hash.
 - **The research direction was not invented by the tool.** The topic, the eight-country sample, and the
