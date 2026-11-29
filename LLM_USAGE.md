@@ -410,8 +410,7 @@ into Vietnamese after they had been rewritten in English, without losing (a) or 
 
 **Verification performed.** 0 `U+FFFD` and Vietnamese diacritics present in all three files, checked by a UTF-8
 read in WSL rather than the Windows console. 0 stale module ids. ADR-004: 29 eligible − 6 in-pool = 23 not
-selected; table lists 20; Vietnam and Singapore selected outside the pool. ADR-006: 6 countries, 70 country-year
-cells, 64 after the 1-year lag, 6 clusters. ADR-002: 8 EDGAR sector labels enumerated; both SHA-256 pins unchanged.
+selected; table lists 20; Vietnam and Singapore selected outside the pool. ADR-006: 6 countries, 90 country-year cells built (2010-2024), 70 with non-null charging data, 64 after 1-year lag, 6 clusters. ADR-002: 8 EDGAR sector labels enumerated; both SHA-256 pins unchanged.
 
 **What the AI did not do.** No analysis was run; no data file was modified; no review item was invented — each of
 the ten is traceable to a thread on #14/#15/#16.
