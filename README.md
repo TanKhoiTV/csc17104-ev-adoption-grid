@@ -198,9 +198,10 @@ failures.
 ```
 
 The slides are generated from source in `slides/`: `deck.html` and `slides.css` hold
-the content and the layout, `figures.py` redraws the four figures, and `check_deck.py`
-fails if a slide overflows the page or a label collides. `slides.pdf` is the rendered
-output, never edited by hand.
+the content and the layout, `figures.py` redraws the four figures, `build_deck.py`
+typesets the deck's TeX math and writes `slides.pdf`, and `check_deck.py` fails if a
+slide overflows the page or two labels collide. `slides.pdf` is the rendered output,
+never edited by hand.
 
 ## How to run
 
@@ -281,14 +282,16 @@ access. Access dates are recorded in the notebooks.
 
 ```bash
 python slides/figures.py      # redraw the four figures and assert their numbers
-python slides/check_deck.py   # fail on overflow, overlapping labels, stray characters
-weasyprint slides/deck.html slides.pdf
+python slides/check_deck.py   # fail on overflow, collisions, unexplained characters
+python slides/build_deck.py   # typeset the math and write slides.pdf
 ```
 
 The three steps are ordered: `figures.py` asserts the values it draws against the
 notebooks and against the numbers quoted in `deck.html`, so a stale slide fails the build
 instead of shipping. `check_deck.py` renders the deck headlessly and refuses to pass if a
-slide spills past the page or two labels collide.
+slide spills past the page or two labels collide. `build_deck.py` replaces the TeX
+between `$...$` with inline SVG, because WeasyPrint cannot execute MathJax; the same
+matplotlib mathtext renderer typesets the chart labels, so text and figures agree.
 
 ## A note on AI assistance
 

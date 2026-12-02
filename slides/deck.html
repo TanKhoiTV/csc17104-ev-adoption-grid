@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <!-- Rebuild the deck (from the repository root):
-       python slides/figures.py
-       weasyprint slides/deck.html slides.pdf
-     Figures are regenerated first and assert the published numbers, so the deck
-     cannot drift from the notebooks. Do not edit slides.pdf by hand.
+       python slides/figures.py     # redraw the four figures and assert their numbers
+       python slides/build_deck.py  # typeset the math and write slides.pdf
+       python slides/check_deck.py  # fail on overflow, collisions, stray characters
+     Do not edit slides.pdf by hand.
 
      House style for this file:
        * no em dashes and no en dashes in prose; ranges are written "A to B"
        * no scare quotes; a claim is stated, not staged
-       * math objects are markup (r_s as <i>r</i><sub>s</sub>, p as <i>p</i>),
-         so the source stays on a US keyboard apart from the Vietnamese names
+       * mathematics is TeX between dollar signs ($r_s$, $p$, $\mathrm{CO_2}$);
+         build_deck.py typesets it with matplotlib's mathtext, because WeasyPrint
+         cannot run MathJax. The source stays on a US keyboard apart from the
+         Vietnamese names and the true minus and multiplication signs.
        * 24pt body, 18pt subtext, nothing smaller; cut text rather than shrink it
      Run `python slides/check_deck.py` after any edit: it fails on text that
-     runs into the footer, on overlapping labels, and on non-ASCII input. -->
+     runs into the footer, on overlapping boxes, and on unexplained characters. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -24,7 +26,7 @@
 <!-- ============================ 1 . TITLE ============================ -->
 <section class="slide title">
   <p class="eyebrow" style="color:#cfe0ea;">CSC17104 | Programming for Data Science | Final project</p>
-  <h1>EV adoption and the<br>shape of national CO<sub>2</sub></h1>
+  <h1>EV adoption and the<br>shape of national $\mathrm{CO_2}$</h1>
   <p class="sub">What predicts how fast a country electrifies its fleet,<br>and what that means for Vietnam</p>
   <p class="who">
     Trần Văn Tấn Khôi &nbsp;|&nbsp; 24120010 &nbsp;|&nbsp; Q2, Q4<br>
@@ -57,7 +59,7 @@
 <section class="slide">
   <p class="eyebrow">The project</p>
   <h2>Four questions, two owners</h2>
-  <table class="compact">
+  <table class="compact airy">
     <tr><th style="width:8%">#</th><th style="width:74%">Question</th><th style="width:18%">Owner</th></tr>
     <tr><td><strong>Q1</strong></td><td>Does transport weight predict how fast a country electrifies?</td><td>Đạt</td></tr>
     <tr><td><strong>Q2</strong></td><td>Can next year's adoption be predicted across countries?</td><td>Khôi</td></tr>
@@ -75,10 +77,10 @@
   <p class="eyebrow">How to judge this talk</p>
   <h2>What we fixed before we looked</h2>
   <table class="compact">
-    <tr><th style="width:7%">#</th><th style="width:52%">Rule fixed in advance</th><th style="width:22%">Outcome</th><th style="width:19%">Verdict</th></tr>
-    <tr><td>Q1</td><td>Spearman <i>r</i><sub>s</sub> at least 0.7857 in size, CI excluding zero, <i>n</i> = 7</td><td class="num"><i>r</i><sub>s</sub> = -0.5714</td><td><span class="pill no">NOT MET</span></td></tr>
+    <tr><th style="width:6%">#</th><th style="width:38%">Rule fixed in advance</th><th style="width:28%">Outcome</th><th style="width:28%">Verdict</th></tr>
+    <tr><td>Q1</td><td>Spearman $r_s$ at least 0.7857 in size, CI excluding zero, $n = 7$</td><td class="num">$r_s = -0.5714$</td><td><span class="pill no">NOT MET</span></td></tr>
     <tr><td>Q2</td><td>Test RMSE at most 6.2423 pp, one point under persistence</td><td class="num">best 9.2175</td><td><span class="pill no">NOT MET</span></td></tr>
-    <tr><td>Q3</td><td>Lagged interval counts only if the lead test is insignificant</td><td class="num">lead <i>p</i> = 0.0290</td><td><span class="pill und">UNDETERMINED</span></td></tr>
+    <tr><td>Q3</td><td>Lagged interval counts only if the lead test is insignificant</td><td class="num">lead $p = 0.0290$</td><td><span class="pill und">UNDETERMINED</span></td></tr>
     <tr><td>Q4</td><td>A band over a pre-declared assumption set, never a point</td><td class="num">0.42 to 0.86 Mt</td><td><span class="pill yes">AS BAND</span></td></tr>
   </table>
   <div class="callout">
@@ -93,11 +95,11 @@
   <h2>Three public sources, all traceable</h2>
   <table class="compact">
     <tr><th style="width:32%">Source</th><th style="width:42%">What we use</th><th style="width:26%">Licence</th></tr>
-    <tr><td><strong>EDGAR 2026</strong>, EU JRC<br>4,858 x 60</td><td>National CO<sub>2</sub> by sector, no LULUCF</td><td><strong>CC BY-NC-ND</strong></td></tr>
-    <tr><td><strong>IEA Global EV Outlook 2025</strong><br>16,436 x 9</td><td>EV sales share, stock share, public chargers</td><td>CC BY 4.0</td></tr>
-    <tr><td><strong>World Bank Open Data</strong><br>6 to 7 x 15 years</td><td>GDP per capita, population, income group</td><td>CC BY 4.0</td></tr>
+    <tr><td><strong>EDGAR 2026</strong>, EU JRC<br>4,858 × 60</td><td>National $\mathrm{CO_2}$ by sector, no LULUCF</td><td><strong>CC BY-NC-ND</strong></td></tr>
+    <tr><td><strong>IEA Global EV Outlook 2025</strong><br>16,436 × 9</td><td>EV sales share, stock share, public chargers</td><td>CC BY 4.0</td></tr>
+    <tr><td><strong>World Bank Open Data</strong><br>6 to 7 × 15 years</td><td>GDP per capita, population, income group</td><td>CC BY 4.0</td></tr>
   </table>
-  <p class="small" style="margin-bottom:1.4mm;"><strong>Nothing derived is committed.</strong> The CO<sub>2</sub> series is NC-ND, so the repo ships the pipeline: both inputs are SHA-256 pinned and a mismatch stops the run.</p>
+  <p class="small after-table" style="margin-bottom:1.6mm;"><strong>Nothing derived is committed.</strong> The $\mathrm{CO_2}$ series is NC-ND, so the repo ships the pipeline: both inputs are SHA-256 pinned and a mismatch stops the run.</p>
   <p class="small muted" style="margin-bottom:0;"><strong>Two sampling facts.</strong> IEA reports sales share for 62 countries, but only 7 of our 8, because Singapore has no rows. EDGAR has one <code>Transport</code> sector that includes aviation and shipping.</p>
   <p class="foot"><span class="owner">Đạt</span><span class="pg">5</span></p>
 </section>
@@ -112,7 +114,7 @@
       <p class="small" style="margin-bottom:1mm;"><strong>Outcome</strong></p>
       <p class="small muted">EV sales share, cars, 2018 to 2024, in percentage points.</p>
       <p class="small" style="margin-bottom:1mm;"><strong>Predictor</strong></p>
-      <p class="small muted">Transport share of national CO<sub>2</sub>, EDGAR 2025.</p>
+      <p class="small muted">Transport share of national $\mathrm{CO_2}$, EDGAR 2025.</p>
     </div>
     <div>
       <p class="small" style="margin-bottom:1mm;"><strong>Test</strong></p>
@@ -130,7 +132,7 @@
   <h2>The association is negative and indistinguishable from zero</h2>
   <img class="fig" src="figures/f1_q1_scatter.png" alt="Transport share against adoption pace, seven countries">
   <div class="callout hot">
-    <p style="margin-bottom:0;"><strong>H1 predicted the other sign.</strong> China is 8.3% transport share and +43.3 pp; New Zealand is 52.7% and +6.1 pp. The bootstrap interval spans -1.00 to 0.37, and the rule needs 0.7857.</p>
+    <p style="margin-bottom:0;"><strong>H1 predicted the other sign.</strong> China is 8.3% transport share and +43.3 pp; New Zealand is 52.7% and +6.1 pp. The bootstrap interval spans −1.00 to 0.37, and the rule needs 0.7857.</p>
   </div>
   <p class="foot"><span class="owner">Đạt</span><span class="pg">7</span></p>
 </section>
@@ -141,9 +143,9 @@
   <h2>Three ways of trying to break it</h2>
   <table class="compact">
     <tr><th style="width:28%">Check</th><th style="width:34%">What it rules out</th><th style="width:38%">Result</th></tr>
-    <tr><td><strong>Exact permutation test</strong><br>5,040 relabellings</td><td>A <i>p</i>-value that assumes normality at <i>n</i> = 7</td><td class="num"><i>p</i> = 0.2000</td></tr>
-    <tr><td><strong>Income control</strong><br>OLS with log GDP</td><td>Income driving both sides at once</td><td class="num">coef -0.46, CI [-1.62, 0.70], <i>p</i> = 0.33</td></tr>
-    <tr><td><strong>Four robustness rows</strong><br>year and vehicle series</td><td>A result that exists for one year only</td><td class="num">EDGAR 2024 identical, reordering no country; 2&amp;3 wheelers <i>r</i><sub>s</sub> = -0.750</td></tr>
+    <tr><td><strong>Exact permutation test</strong><br>5,040 relabellings</td><td>A $p$-value that assumes normality at $n = 7$</td><td>$p = 0.2000$</td></tr>
+    <tr><td><strong>Income control</strong><br>OLS with log GDP</td><td>Income driving both sides at once</td><td>coef −0.46, CI [−1.62, 0.70], $p = 0.33$</td></tr>
+    <tr><td><strong>Four robustness rows</strong><br>year and vehicle series</td><td>A result that exists for one year only</td><td>EDGAR 2024 identical, reordering no country; 2&amp;3 wheelers $r_s = -0.750$</td></tr>
   </table>
   <div class="callout">
     <p style="margin-bottom:0;">No row reaches the threshold, so the null is not an artefact of one year or one series. The full table is in appendix A1.</p>
@@ -157,7 +159,7 @@
   <h1>Can next year's adoption be predicted?</h1>
   <p class="sub">A time split, a persistence baseline, and two models chosen for their failure modes.</p>
   <table class="compact" style="margin-top:6mm;">
-    <tr><th style="width:22%">Split</th><th style="width:42%">Origins to targets</th><th style="width:36%">Rows</th></tr>
+    <tr><th style="width:22%">Split</th><th style="width:42%">Origins to targets</th><th class="num" style="width:36%">Rows</th></tr>
     <tr><td>Train</td><td>2011 to 2019, targets 2012 to 2020</td><td class="num">54 rows, 6 countries</td></tr>
     <tr><td>Test</td><td>2020 to 2023, targets 2021 to 2024</td><td class="num">24 rows, 6 countries</td></tr>
   </table>
@@ -185,7 +187,7 @@
   <h2>The lead is as precise as the lag</h2>
   <img class="fig" src="figures/f3_q3_coefficients.png" alt="Lead and lag coefficients with intervals">
   <div class="two" style="margin-top:1.5mm;">
-    <div><p class="small muted" style="margin-bottom:0;"><strong>Design.</strong> Country and year fixed effects, lag and lead estimated separately, wild cluster bootstrap because six clusters is too few for clustered errors.</p></div>
+    <div><p class="small muted" style="margin-bottom:0;"><strong>Design.</strong> Country and year fixed effects; lag and lead estimated separately, on 64 and 68 observations over six clusters; wild cluster bootstrap, because six clusters is too few for clustered errors.</p></div>
     <div><p class="small muted" style="margin-bottom:0;"><strong>Verdict.</strong> The lead is significant, so direction is not identified. Under the pre-registered table that is undetermined, which is a reportable outcome.</p></div>
   </div>
   <p class="foot"><span class="owner">Đạt</span><span class="pg">11</span></p>
@@ -196,14 +198,14 @@
   <p class="eyebrow">Question 4 | Khôi</p>
   <h2>Four factors, each stamped DATA or ASSUMPTION</h2>
   <table class="compact">
-    <tr><th style="width:34%">Factor</th><th style="width:20%">Value</th><th style="width:16%">Kind</th><th style="width:30%">Basis</th></tr>
-    <tr><td>Transport CO<sub>2</sub>, Vietnam 2025</td><td class="num">50.81 Mt</td><td><span class="pill yes">DATA</span></td><td>EDGAR 2026</td></tr>
+    <tr><th style="width:30%">Factor</th><th style="width:24%">Value</th><th style="width:20%">Kind</th><th style="width:26%">Basis</th></tr>
+    <tr><td>Transport $\mathrm{CO_2}$, Vietnam 2025</td><td class="num">50.81 Mt</td><td><span class="pill yes">DATA</span></td><td>EDGAR 2026</td></tr>
     <tr><td>Two-wheeler EV stock share, 2024</td><td class="num">2.6%</td><td><span class="pill yes">DATA</span></td><td>IEA GEVO 2025</td></tr>
     <tr><td>Two-wheelers' share of transport</td><td class="num">50 / 65 / 80%</td><td><span class="pill und">ASSUMPTION</span></td><td>road at 100% is a ceiling</td></tr>
     <tr><td>Intensity factor, EV against ICE</td><td class="num">0.64 / 0.73 / 0.82</td><td><span class="pill und">ASSUMPTION</span></td><td>grid 0.30 / 0.45 / 0.60 kg per kWh</td></tr>
   </table>
   <div class="callout">
-    <p style="margin-bottom:0;"><strong>Both assumption axes carry the band.</strong> Across 81 combinations the intensity factor spans 1.8x and the two-wheeler share spans 1.6x. The intensity factor holds the grid and the efficiency choice together, so neither axis can be dropped.</p>
+    <p style="margin-bottom:0;"><strong>Both assumption axes carry the band.</strong> Across 81 combinations the intensity factor spans 1.8× and the two-wheeler share spans 1.6×. The intensity factor holds the grid and the efficiency choice together, so neither axis can be dropped.</p>
   </div>
   <p class="foot"><span class="owner">Khôi</span><span class="pg">12</span></p>
 </section>
@@ -214,7 +216,7 @@
   <h2>Small today, and the ceiling is the larger number</h2>
   <img class="fig" src="figures/f4_q4_band.png" alt="Avoided CO2 today against a fully electrified fleet">
   <div class="callout hot">
-    <p style="margin-bottom:0;"><strong>About 2.6% of the potential.</strong> Today's segment avoids 0.42 to 0.86 Mt, or 0.109 to 0.223% of national CO<sub>2</sub>; a fully electric fleet would avoid 16.2 to 33.3 Mt. On share, cars lead two-wheelers by 17.0% to 9.4%, while a 22:1 fleet ratio leaves about twelve times more electric two-wheelers on the road.</p>
+    <p style="margin-bottom:0;"><strong>About 2.6% of the potential.</strong> Today's segment avoids 0.42 to 0.86 Mt, or 0.109 to 0.223% of national $\mathrm{CO_2}$; a fully electric fleet would avoid 16.2 to 33.3 Mt. On share, cars lead two-wheelers by 17.0% to 9.4%, while a 22:1 fleet ratio leaves about twelve times more electric two-wheelers on the road.</p>
   </div>
   <p class="foot"><span class="owner">Khôi</span><span class="pg">13</span></p>
 </section>
@@ -229,7 +231,7 @@
       <p class="small muted" style="margin-bottom:2.5mm;">Two rules failed and we report them as failures. A null with a fixed threshold is evidence; the same null with a moved threshold is not.</p>
       <p class="small" style="margin-bottom:1mm;"><strong>Next: three things we could not get.</strong></p>
       <ul class="small muted" style="margin-bottom:0;">
-        <li>A road, aviation and shipping split of transport CO<sub>2</sub>, which would turn the Q4 ceiling into a range.</li>
+        <li>A road, aviation and shipping split of transport $\mathrm{CO_2}$, which would turn the Q4 ceiling into a range.</li>
         <li>Current registration counts by segment; the 22:1 ratio is from 2015.</li>
         <li>Grid intensity from published scenarios, not assumed values.</li>
       </ul>
@@ -239,8 +241,8 @@
         <p style="margin-bottom:1mm;"><strong>For a policy audience</strong></p>
         <p class="small" style="margin-bottom:0;">That the segment is 0.16% of national emissions is true and not useful on its own. The useful statement is that it sits at about 2.6% of its own potential, and the barrier is not technology.</p>
       </div>
-      <p style="margin-top:5mm; margin-bottom:1mm;"><strong>Thank you. Questions welcome.</strong></p>
-      <p class="small muted" style="margin-bottom:0;">Decision records: ADR-001 to ADR-008 in <code>docs/decisions/</code>. Frozen rules: <code>SPECIFICATION.md</code>.</p>
+      <p class="thanks" style="margin-top:6mm; margin-bottom:1mm;"><strong>Thank you. Questions welcome.</strong></p>
+      <p class="tiny muted" style="margin-bottom:0;">Decision records: ADR-001 to ADR-008 in <code>docs/decisions/</code>. Frozen rules: <code>SPECIFICATION.md</code>.</p>
     </div>
   </div>
   <p class="foot"><span class="owner">both</span><span class="pg">14</span></p>
@@ -251,14 +253,14 @@
   <p class="eyebrow">Appendix | not presented</p>
   <h2>A1 | Q1 full robustness table</h2>
   <table class="compact">
-    <tr><th style="width:36%">Specification</th><th style="width:6%">n</th><th style="width:14%"><i>r</i><sub>s</sub></th><th style="width:26%">Bootstrap 95% interval</th><th style="width:18%">Meets the rule?</th></tr>
-    <tr><td>Main: cars, EDGAR 2025, 2018 to 2024</td><td class="num">7</td><td class="num">-0.5714</td><td class="num">[-1.0000, 0.3725]</td><td>No</td></tr>
-    <tr><td>EDGAR 2024 instead of 2025</td><td class="num">7</td><td class="num">-0.5714</td><td class="num">identical</td><td>No</td></tr>
-    <tr><td>Cars, 2015 to 2024 window</td><td class="num">6</td><td class="num">-0.3714</td><td class="num">[-1.0000, 0.8065]</td><td>No</td></tr>
-    <tr><td>2&amp;3 wheelers, 2018 to 2024</td><td class="num">7</td><td class="num">-0.7500</td><td class="num">[-1.0000, 0.0442]</td><td>No</td></tr>
-    <tr><td>2&amp;3 wheelers, 2015 to 2024 window</td><td class="num">6</td><td class="num">-0.6571</td><td class="num">[-1.0000, 0.5000]</td><td>No</td></tr>
+    <tr><th style="width:34%">Specification</th><th class="num" style="width:7%">n</th><th class="num" style="width:14%">$r_s$</th><th class="num" style="width:27%">Bootstrap 95% interval</th><th style="width:18%">Meets the rule?</th></tr>
+    <tr><td>Main: cars, EDGAR 2025, 2018 to 2024</td><td class="num">7</td><td class="num">−0.5714</td><td class="num">[−1.0000, 0.3725]</td><td>No</td></tr>
+    <tr><td>EDGAR 2024 instead of 2025</td><td class="num">7</td><td class="num">−0.5714</td><td class="num">identical</td><td>No</td></tr>
+    <tr><td>Cars, 2015 to 2024 window</td><td class="num">6</td><td class="num">−0.3714</td><td class="num">[−1.0000, 0.8065]</td><td>No</td></tr>
+    <tr><td>2&amp;3 wheelers, 2018 to 2024</td><td class="num">7</td><td class="num">−0.7500</td><td class="num">[−1.0000, 0.0442]</td><td>No</td></tr>
+    <tr><td>2&amp;3 wheelers, 2015 to 2024 window</td><td class="num">6</td><td class="num">−0.6571</td><td class="num">[−1.0000, 0.5000]</td><td>No</td></tr>
   </table>
-  <p class="small muted" style="margin-bottom:0;">The most favourable row is the two-wheeler series at -0.750, still below the threshold and still the wrong sign for H1, with an exact permutation <i>p</i> of 0.0663. The EDGAR 2024 row is identical because a rank statistic only sees the order, and the year choice reorders no country.</p>
+  <p class="small muted" style="margin-bottom:0;">The most favourable row is the two-wheeler series at −0.750, still below the threshold and still the wrong sign for H1, with an exact permutation $p$ of 0.0663. The EDGAR 2024 row is identical because a rank statistic only sees the order, and the year choice reorders no country.</p>
   <p class="foot"><span class="owner">Đạt</span><span class="pg">A1</span></p>
 </section>
 
@@ -268,7 +270,7 @@
   <div class="two">
     <div>
       <table class="dense">
-        <tr><th>Model</th><th class="num">RMSE</th><th class="num">MAE</th></tr>
+        <tr><th style="width:40%">Model</th><th class="num" style="width:30%">RMSE</th><th class="num" style="width:30%">MAE</th></tr>
         <tr><td>persistence</td><td class="num">7.2423</td><td class="num">5.4971</td></tr>
         <tr><td>pooled / ridge</td><td class="num">9.5196</td><td class="num">6.3690</td></tr>
         <tr><td>dummied / ridge</td><td class="num">9.2175</td><td class="num">6.0923</td></tr>
@@ -279,7 +281,7 @@
     </div>
     <div>
       <table class="dense">
-        <tr><th>Error cut</th><th class="num">Mean absolute error (pp)</th></tr>
+        <tr><th style="width:50%">Error cut</th><th class="num" style="width:50%">Mean abs. error (pp)</th></tr>
         <tr><td>Target under 5 pp</td><td class="num">1.219</td></tr>
         <tr><td>Target 5 to 15 pp</td><td class="num">5.725</td></tr>
         <tr><td>Target 15 to 30 pp</td><td class="num">11.255</td></tr>
@@ -296,25 +298,25 @@
 <section class="slide appendix">
   <p class="eyebrow">Appendix | not presented</p>
   <h2>A3 | Q3 estimates and the decision table</h2>
-  <div class="two">
+  <div class="two wide-left">
     <div>
       <table class="dense">
-        <tr><th>Term</th><th class="num">Coef</th><th class="num">95% interval</th><th class="num"><i>p</i></th></tr>
+        <tr><th style="width:30%">Term</th><th class="num" style="width:15%">Coef</th><th class="num" style="width:38%">95% interval</th><th class="num" style="width:17%">$p$</th></tr>
         <tr><td>lag charging density</td><td class="num">21.5670</td><td class="num">[14.8538, 28.2802]</td><td class="num">0.0000</td></tr>
-        <tr><td>lag, bootstrap-t</td><td class="num">21.5670</td><td class="num">[12.1221, 31.0119]</td><td class="num">-</td></tr>
+        <tr><td>lag, bootstrap-t</td><td class="num">21.5670</td><td class="num">[12.1221, 31.0119]</td><td class="num">−</td></tr>
         <tr><td>lead charging density</td><td class="num">13.2213</td><td class="num">[8.4247, 18.0180]</td><td class="num">0.0000</td></tr>
-        <tr><td>lead, wild bootstrap</td><td class="num">13.2213</td><td class="num">-</td><td class="num">0.0290</td></tr>
+        <tr><td>lead, wild bootstrap</td><td class="num">13.2213</td><td class="num">−</td><td class="num">0.0290</td></tr>
       </table>
-      <p class="small muted" style="margin-bottom:0;">64 observations over six clusters, country and year fixed effects, log GDP control. 90 country-year cells, 70 with charging data, 64 after the one-year lag. Model <i>R</i><sup>2</sup> 0.6217, within 0.7571, between -24.5156.</p>
+      <p class="small muted" style="margin-bottom:0;">64 observations over six clusters, country and year fixed effects, log GDP control. 90 country-year cells, 70 with charging data, 64 after the one-year lag. Model $R^2$ 0.6217, within 0.7571, between −24.5156.</p>
     </div>
     <div>
       <table class="dense">
-        <tr><th style="width:38%">lead</th><th style="width:28%">lag interval<br>excludes zero?</th><th style="width:34%">Verdict</th></tr>
+        <tr><th style="width:36%">lead</th><th style="width:30%">lag CI<br>excludes 0?</th><th style="width:34%">Verdict</th></tr>
         <tr><td>not significant</td><td>yes</td><td>contributes</td></tr>
         <tr><td>not significant</td><td>no</td><td>undetermined</td></tr>
-        <tr><td><strong>significant</strong></td><td>-</td><td><strong>undetermined</strong>, our row</td></tr>
+        <tr><td><strong>significant</strong></td><td>−</td><td><strong>undetermined</strong>, our row</td></tr>
       </table>
-      <p class="small muted" style="margin-bottom:0;">A between-<i>R</i><sup>2</sup> of -24.5 is what a within estimator does when asked to predict country means: the level variation is absorbed, and what survives is a shared time trend.</p>
+      <p class="small muted" style="margin-bottom:0;">A between-$R^2$ of −24.5 is what a within estimator does when asked to predict country means: the level variation is absorbed, and what survives is a shared time trend.</p>
     </div>
   </div>
   <p class="foot"><span class="owner">Đạt</span><span class="pg">A3</span></p>
@@ -324,18 +326,18 @@
   <p class="eyebrow">Appendix | not presented</p>
   <h2>A4 | Q4 assumption grid and the joint envelope</h2>
   <table class="dense">
-    <tr><th style="width:22%">ICE L/100 km</th><th style="width:24%">EV Wh/km</th><th class="num">grid 0.60</th><th class="num">grid 0.45</th><th class="num">grid 0.30</th></tr>
+    <tr><th style="width:22%">ICE L/100 km</th><th style="width:24%">EV Wh/km</th><th class="num" style="width:18%">grid 0.60</th><th class="num" style="width:18%">grid 0.45</th><th class="num" style="width:18%">grid 0.30</th></tr>
     <tr><td>2.0</td><td>40</td><td class="num">0.481</td><td class="num">0.610</td><td class="num">0.740</td></tr>
     <tr><td>2.5</td><td>35</td><td class="num">0.636</td><td class="num"><strong>0.727</strong></td><td class="num">0.818</td></tr>
     <tr><td>3.0</td><td>30</td><td class="num">0.740</td><td class="num">0.805</td><td class="num">0.870</td></tr>
   </table>
-  <table class="dense">
+  <table class="dense stacked">
     <tr><th style="width:44%">Scope</th><th class="num" style="width:18%">Min</th><th class="num" style="width:19%">Median</th><th class="num" style="width:19%">Max</th></tr>
     <tr><td>Headline band, grid only, 9 combinations</td><td class="num">0.4204 Mt</td><td class="num">0.6245 Mt</td><td class="num">0.8647 Mt</td></tr>
     <tr><td>Joint envelope, 81 combinations</td><td class="num">0.3174 Mt</td><td class="num">0.6078 Mt</td><td class="num">0.9196 Mt</td></tr>
-    <tr><td>Fully electrified fleet, ceiling</td><td class="num">16.17 Mt</td><td class="num">-</td><td class="num">33.26 Mt</td></tr>
+    <tr><td>Fully electrified fleet, ceiling</td><td class="num">16.17 Mt</td><td class="num">−</td><td class="num">33.26 Mt</td></tr>
   </table>
-  <p class="small muted" style="margin-bottom:0;">The bold factor is the headline mid-point. The joint envelope is robustness only: the headline varies grid intensity alone, because that is the assumption the band is most sensitive to.</p>
+  <p class="small muted" style="margin-bottom:0; margin-top:2mm;">The bold factor is the headline mid-point. The joint envelope is robustness only: the headline varies grid intensity alone, because that is the assumption the band is most sensitive to.</p>
   <p class="foot"><span class="owner">Khôi</span><span class="pg">A4</span></p>
 </section>
 

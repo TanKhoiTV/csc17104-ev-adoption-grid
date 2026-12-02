@@ -82,7 +82,10 @@ plt.rcParams.update({
     "figure.dpi": 200,
     "savefig.dpi": 200,
     "savefig.bbox": "tight",
-    "mathtext.fontset": "dejavusans",
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Segoe UI",
+    "mathtext.it": "Segoe UI:italic",
+    "mathtext.bf": "Segoe UI:bold",
 })
 
 
@@ -114,7 +117,11 @@ def check_deck_quotes() -> None:
         "Q4 envelope min": f"{Q4_ENVELOPE[0]:.4f}",
         "Q4 envelope max": f"{Q4_ENVELOPE[2]:.4f}",
     }
-    missing = [f"{name} ({value})" for name, value in quoted.items() if value not in html]
+    # the deck uses a true minus in some tables and an ASCII hyphen inside TeX,
+    # so compare on a normalised form rather than on one spelling
+    flat = html.replace("\u2212", "-")
+    missing = [f"{name} ({value})" for name, value in quoted.items()
+               if value not in flat]
     assert not missing, f"deck.html no longer quotes: {', '.join(missing)}"
 
 
@@ -155,17 +162,18 @@ def f1_q1_scatter(ev: pd.DataFrame, em: pd.DataFrame) -> Path:
     rho, _ = stats.spearmanr(q1["transport_share"], q1["pace_pp"])
     assert round(rho, 4) == Q1_RHO, f"Q1 rho drifted: {rho:.4f} != {Q1_RHO}"
 
-    fig, ax = plt.subplots(figsize=(12.4, 3.05))
+    fig, ax = plt.subplots(figsize=(12.4, 3.25))
     ax.scatter(q1["transport_share"], q1["pace_pp"], s=150, color=ACCENT,
                zorder=3, edgecolor="white", linewidth=1.4)
 
-    # Label offsets are hand-placed so that no two labels, and no label and
-    # marker, collide; _check_labels fails the build if that stops being true.
+    # Label offsets are hand-placed so that no two labels, no label and marker,
+    # and no label and fitted line collide; _check_labels fails the build if
+    # the first two stop being true.
     offsets = {
-        "China": (12, 1, "left"), "Germany": (0, 15, "center"),
-        "Japan": (10, 0, "left"), "New Zealand": (-14, 13, "right"),
-        "Thailand": (10, 0, "left"), "United States": (10, -14, "left"),
-        "Vietnam": (0, 15, "center"),
+        "China": (12, 0, "left"), "Germany": (12, 14, "left"),
+        "Japan": (12, -2, "left"), "New Zealand": (0, 8, "center"),
+        "Thailand": (-14, -10, "right"), "United States": (0, -18, "center"),
+        "Vietnam": (-18, -4, "right"),
     }
     for name, row in q1.iterrows():
         dx, dy, ha = offsets[name]
@@ -180,10 +188,13 @@ def f1_q1_scatter(ev: pd.DataFrame, em: pd.DataFrame) -> Path:
 
     ax.set_xlabel("Transport share of national $\\mathrm{CO_2}$ (%)")
     ax.set_ylabel("Cars EV sales share,\n2018 to 2024 (pp)")
-    ax.set_title("Transport weight against adoption pace, seven countries")
     ax.set_ylim(q1["pace_pp"].min() - 6, q1["pace_pp"].max() + 7)
     ax.set_xlim(q1["transport_share"].min() - 5, q1["transport_share"].max() + 5)
     ax.grid(alpha=0.25)
+    # The fit line is labelled in place; a legend box had to fight the stats
+    # panel for the only empty corner.
+    ax.text(8.8, 26.5, "OLS fit (direction only)", fontsize=18, color=MUTED,
+            ha="left", va="bottom")
 
     # one line of statistics, top right: the only corner the data leave empty
     ax.text(0.99, 0.97,
@@ -204,27 +215,27 @@ def f2_q2_rmse() -> Path:
     labels = list(Q2_TEST)
     values = [Q2_TEST[k] for k in labels]
 
-    fig, ax = plt.subplots(figsize=(12.4, 3.45))
+    fig, ax = plt.subplots(figsize=(12.4, 3.35))
     y = np.arange(len(labels))
     colors = [ACCENT if v < Q2_PERSISTENCE else MUTED for v in values]
-    ax.barh(y, values, color=colors, height=0.56, zorder=3)
+    ax.barh(y, values, color=colors, height=0.52, zorder=3)
     for yi, v in zip(y, values):
         ax.text(v + 0.2, yi, f"{v:.4f}", va="center", fontsize=18, color=INK)
 
+    # Both reference lines are named in the empty band above the first bar;
+    # inside the plot they would cut through bars or sit on the axis labels.
     ax.axvline(Q2_PERSISTENCE, color=INK, lw=2.2, zorder=4)
-    ax.text(Q2_PERSISTENCE - 0.2, len(labels) - 0.45,
-            f"persistence {Q2_PERSISTENCE:.4f}",
-            fontsize=18, color=INK, va="bottom", ha="right")
+    ax.text(Q2_PERSISTENCE + 0.18, -0.58, f"persistence {Q2_PERSISTENCE:.4f}",
+            fontsize=18, color=INK, ha="left", va="center")
     ax.axvline(Q2_BAR, color=WARN, lw=2.0, ls="--", zorder=4)
-    ax.text(Q2_BAR + 0.15, -0.62, f"bar to beat\n{Q2_BAR:.4f}", fontsize=18,
-            color=WARN, ha="left", va="bottom")
+    ax.text(Q2_BAR - 0.18, -0.58, f"bar to beat {Q2_BAR:.4f}", fontsize=18,
+            color=WARN, ha="right", va="center")
 
     ax.set_yticks(y, labels)
     ax.invert_yaxis()
     ax.set_xlabel("Test RMSE, EV sales share (percentage points)")
-    ax.set_title("Every model lost to a one-line baseline")
     ax.set_xlim(0, max(values) * 1.30)
-    ax.set_ylim(len(labels) - 0.35, -0.75)
+    ax.set_ylim(len(labels) - 0.45, -1.05)
     ax.grid(axis="x", alpha=0.25)
 
     _check_labels(fig, "F2")
@@ -240,35 +251,30 @@ def f3_q3_coefficients() -> Path:
     assert Q3_LEAD["coef"] == 13.2213, f"Q3 lead drifted: {Q3_LEAD['coef']}"
     assert round(Q3_LEAD["coef"] / Q3_LAG["coef"], 2) == 0.61, "lead/lag ratio drifted"
 
-    fig, ax = plt.subplots(figsize=(12.4, 3.15))
-    rows = [("lag (main model)", Q3_LAG, ACCENT), ("lead (diagnostic)", Q3_LEAD, WARN)]
+    fig, ax = plt.subplots(figsize=(12.4, 3.05))
+    rows = [
+        ("lag (main model)", Q3_LAG["coef"], Q3_LAG["lo"], Q3_LAG["hi"], ACCENT),
+        ("lag (wild bootstrap)", Q3_LAG["coef"], Q3_LAG["boot_lo"], Q3_LAG["boot_hi"], MUTED),
+        ("lead (diagnostic)", Q3_LEAD["coef"], Q3_LEAD["lo"], Q3_LEAD["hi"], WARN),
+    ]
 
-    for yi, (label, d, colour) in enumerate(rows):
-        xerr = [[d["coef"] - d["lo"]], [d["hi"] - d["coef"]]]
-        ax.errorbar(d["coef"], yi, xerr=xerr, fmt="o", color=colour,
+    # One row per interval, with the estimate and interval in a value column on
+    # the right. Overlaying the two lag intervals on one row was what made the
+    # bootstrap text sit on top of the main interval it qualifies.
+    for yi, (label, coef, lo, hi, colour) in enumerate(rows):
+        yi = len(rows) - 1 - yi
+        xerr = [[coef - lo], [hi - coef]]
+        ax.errorbar(coef, yi, xerr=xerr, fmt="o", color=colour,
                     capsize=8, lw=2.6, ms=12, zorder=4)
-        ax.text(d["hi"] + 0.7, yi + (0.30 if "boot_lo" in d else 0.0),
-                f"{d['coef']:.2f}  [{d['lo']:.2f}, {d['hi']:.2f}]",
-                va="center", fontsize=18, color=INK)
-        if "boot_lo" in d:
-            ax.errorbar(d["coef"], yi - 0.16,
-                        xerr=[[d["coef"] - d["boot_lo"]], [d["boot_hi"] - d["coef"]]],
-                        fmt="|", color=MUTED, capsize=6, lw=1.8, ms=10, zorder=3)
-            ax.text(d["hi"] + 0.7, yi - 0.42,
-                    f"wild bootstrap [{d['boot_lo']:.2f}, {d['boot_hi']:.2f}]",
-                    va="center", fontsize=18, color=MUTED)
+        ax.text(34.0, yi, f"{coef:.2f}  [{lo:.2f}, {hi:.2f}]",
+                va="center", ha="left", fontsize=18, color=INK)
 
     ax.axvline(0, color=INK, lw=1.4, zorder=2)
-    ax.set_yticks([0, 1], [r[0] for r in rows])
-    ax.set_ylim(-1.45, 1.80)
-    ax.set_xlim(-1.5, 46)
+    ax.set_yticks([2, 1, 0], [r[0] for r in rows])
+    ax.set_ylim(-0.65, 2.65)
+    ax.set_xlim(-1.5, 55)
     ax.set_xlabel("Coefficient on charging density (points per 1,000 people)")
-    ax.set_title("Lead and lag are both positive and precise")
     ax.grid(axis="x", alpha=0.25)
-    ax.text(0.01, 0.03,
-            f"$n$ = {Q3_N}, six clusters",
-            transform=ax.transAxes, ha="left", va="bottom", fontsize=18, color=INK,
-            bbox={"boxstyle": "round,pad=0.4", "fc": "#eef1f4", "ec": MUTED, "lw": 0.9})
 
     _check_labels(fig, "F3")
     path = OUT / "f3_q3_coefficients.png"
@@ -292,26 +298,28 @@ def f4_q4_band(ev: pd.DataFrame, em: pd.DataFrame) -> tuple[Path, tuple[float, f
     got = (round(min(band), 4), round(float(np.median(band)), 4), round(max(band), 4))
     assert got == Q4_BAND, f"Q4 band drifted: {got} != {Q4_BAND}"
 
-    fig, ax = plt.subplots(figsize=(12.4, 3.00))
+    fig, ax = plt.subplots(figsize=(12.4, 3.15))
     rows = [
         ("Today's segment\n(2024, 2.6% of fleet)", min(band), max(band), ACCENT),
         ("Fully electrified\n(100% of fleet)", Q4_CEILING[0], Q4_CEILING[1], MUTED),
     ]
     for yi, (label, lo, hi, colour) in enumerate(rows):
         ax.plot([lo, hi], [yi, yi], lw=16, color=colour, solid_capstyle="butt", zorder=3)
-        ax.text(hi * 1.15, yi, f"{lo:.2f} to {hi:.2f} Mt", va="center", fontsize=18, color=INK)
+        ax.text(hi * 1.18, yi, f"{lo:.2f} to {hi:.2f} Mt", va="center", fontsize=18, color=INK)
 
     ax.set_yticks([0, 1], [r[0] for r in rows])
     ax.set_xscale("log")
-    ax.set_xlim(0.3, 110)
-    ax.set_ylim(-0.55, 1.5)
+    ax.set_xlim(0.3, 120)
+    ax.set_ylim(-0.6, 1.5)
     ax.set_xlabel("Avoided $\\mathrm{CO_2}$, Vietnam (Mt, log scale)")
-    ax.set_title("What the segment delivers against what it could")
-    ax.grid(axis="x", alpha=0.25, which="both")
+    ax.grid(axis="x", alpha=0.25, which="major")
+    ax.xaxis.grid(False, which="minor")
     captured = float(np.median(band)) / Q4_CEILING_CENTRAL * 100
     assert round(captured, 1) == 2.6, f"Q4 captured share drifted: {captured:.2f}%"
-    ax.text(0.99, 0.97, f"today {captured:.1f}% of the potential",
-            transform=ax.transAxes, ha="right", va="top", fontsize=18, color=INK,
+    # Top left is the one patch no bar crosses; the ceiling label sits far right
+    # and the today bar is lower down.
+    ax.text(0.015, 0.94, f"today {captured:.1f}% of the potential",
+            transform=ax.transAxes, ha="left", va="top", fontsize=18, color=INK,
             bbox={"boxstyle": "round,pad=0.4", "fc": "#eef1f4", "ec": MUTED, "lw": 0.9})
 
     _check_labels(fig, "F4")

@@ -16,7 +16,7 @@ body { margin: 0; color: #1a1a1a; }
 
 .slide {
   width: 338.7mm; height: 190.5mm;
-  padding: 11mm 15mm 8mm 15mm;
+  padding: 11mm 15mm 17mm 15mm;
   box-sizing: border-box;
   page-break-after: always;
   position: relative;
@@ -40,7 +40,12 @@ strong { color: #000; }
 .warn { color: #a83227; font-weight: 600; }
 .small { font-size: 20pt; line-height: 1.28; }
 .tiny { font-size: 18pt; line-height: 1.26; }
-code { font-family: Consolas, monospace; font-size: 0.9em; background: #eef1f3; padding: 0 0.5mm; }
+code { font-family: Consolas, monospace; font-size: 0.9em; background: #eef1f3;
+       padding: 0 0.5mm; white-space: nowrap; }
+
+/* inline math is an SVG sized in em by build_deck.py; it must sit on the
+   baseline and never inherit the background of a code span */
+img.math { display: inline-block; }
 
 /* footer: owner + slide number */
 .foot {
@@ -52,15 +57,15 @@ code { font-family: Consolas, monospace; font-size: 0.9em; background: #eef1f3; 
 .owner { font-weight: 600; color: #33424d; }
 
 /* ---- title slide ------------------------------------------------------- */
-.title { background: #0b3d5c; color: #fff; }
-.title h1 { color: #fff; font-size: 54pt; margin-bottom: 3mm; }
-.title .sub { font-size: 28pt; color: #dbe9f1; margin-bottom: 6mm; line-height: 1.2; }
-.title .who { font-size: 22pt; color: #fff; line-height: 1.5; }
-.title .meta { font-size: 18pt; color: #cfe0ea; margin-top: 4mm; line-height: 1.35; }
+.title { background: #0b3d5c; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+.title h1 { color: #fff; font-size: 54pt; margin-bottom: 4mm; }
+.title .sub { font-size: 28pt; color: #dbe9f1; margin-bottom: 7mm; line-height: 1.2; }
+.title .who { font-size: 22pt; color: #fff; line-height: 1.5; margin-bottom: 0; }
+.title .meta { font-size: 18pt; color: #cfe0ea; margin-top: 5mm; line-height: 1.35; }
 
 /* ---- section divider --------------------------------------------------- */
-.divider { background: #eaf0f4; }
-.divider h1 { font-size: 44pt; margin-top: 10mm; }
+.divider { background: #eaf0f4; display: flex; flex-direction: column; justify-content: center; }
+.divider h1 { font-size: 44pt; margin-top: 0; }
 .divider .sub { font-size: 24pt; color: #33424d; }
 
 /* ---- tables ------------------------------------------------------------ */
@@ -69,12 +74,25 @@ th, td {
   border-bottom: 0.5pt solid #cdd7dd; padding: 1.8mm 2mm;
   text-align: left; vertical-align: top; font-size: 24pt; line-height: 1.24;
 }
-th { background: #e8eef2; font-weight: 600; color: #0b3d5c; border-bottom: 0.8pt solid #9fb2be; font-size: 20pt; }
-td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th { background: #e8eef2; font-weight: 600; color: #0b3d5c;
+     border-bottom: 0.8pt solid #9fb2be; font-size: 20pt; vertical-align: middle; }
+/* right-aligned numbers get a gutter, so a value never touches the pill or
+   the rule in the next column */
+td.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 3.4mm; }
+th.num { text-align: right; padding-right: 3.4mm; }
 tr:last-child td { border-bottom: 0.8pt solid #9fb2be; }
 table.compact th, table.compact td { padding: 1.3mm 1.8mm; font-size: 20pt; line-height: 1.2; }
 table.compact th { font-size: 18pt; }
+table.compact.airy th, table.compact.airy td { padding: 3mm 2mm; font-size: 22pt; line-height: 1.22; }
+table.compact.airy th { font-size: 19pt; }
 table.dense th, table.dense td { padding: 1mm 1.6mm; font-size: 18pt; line-height: 1.18; }
+table.stacked { margin-top: 5mm; }
+.after-table { margin-top: 3mm; }
+
+/* after the compact/dense padding shorthands, so the gutter survives */
+table td.num, table th.num { padding-right: 3.4mm; }
+table.compact td.num, table.compact th.num,
+table.dense td.num, table.dense th.num { padding-right: 3.4mm; }
 
 /* verdict pills */
 .pill { display: inline-block; padding: 0.4mm 2mm; border-radius: 1.4mm;
@@ -100,7 +118,7 @@ table.dense th, table.dense td { padding: 1mm 1.6mm; font-size: 18pt; line-heigh
 
 .callout {
   background: #eef1f4; border-left: 3pt solid #0b3d5c;
-  padding: 2.2mm 3mm; margin: 1.5mm 0; font-size: 22pt; line-height: 1.24;
+  padding: 2.2mm 3mm; margin: 2.6mm 0; font-size: 22pt; line-height: 1.24;
 }
 .callout.hot { border-left-color: #a83227; background: #fbf0ee; }
 .callout p, .callout li { font-size: 22pt; }
@@ -109,7 +127,7 @@ table.dense th, table.dense td { padding: 1mm 1.6mm; font-size: 18pt; line-heigh
 .big { font-size: 34pt; font-weight: 600; color: #0b3d5c; line-height: 1; }
 .stat { font-size: 18pt; color: #46555f; margin-top: 1mm; }
 
-img.fig { width: 100%; display: block; }
+img.fig { width: 100%; display: block; margin: 1mm 0 3mm 0; }
 .figure-note { font-size: 18pt; color: #46555f; margin-top: 1.2mm; line-height: 1.24; }
 
 .kv { display: flex; gap: 7mm; margin: 2mm 0 3mm 0; }

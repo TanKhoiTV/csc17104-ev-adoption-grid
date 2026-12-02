@@ -12,30 +12,40 @@ It renders the deck with weasyprint and fails (exit 1) on any of:
 * two text lines on the same page whose rectangles overlap, which is how a
   label collision shows up when nobody can look at the rendered image;
 * text that runs past the footer rule;
-* non-ASCII characters other than the Vietnamese names, since the source is
-  meant to stay on a US keyboard and math is written as markup.
+* non-ASCII characters other than the Vietnamese names and the typographic
+  minus and multiplication signs, since the source is meant to stay on a US
+  keyboard and math is written as TeX.
 
 The deck's type scale (24pt body, 18pt subtext) is fixed in slides.css; this
-script does not check font sizes, only that the result fits.
+script does not check font sizes, only that the result fits. It renders the
+same typeset document as build_deck.py, so inline math is measured too.
 """
 
 from __future__ import annotations
 
 import sys
-import unicodedata
 from pathlib import Path
 
 from weasyprint import HTML
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "slides"))
+from build_deck import typeset  # the slides directory is on the path above
+
 DECK = ROOT / "slides" / "deck.html"
 
 PAGE_W, PAGE_H = 338.7, 190.5      # mm, from @page in slides.css
 FOOTER_TOP = PAGE_H - 11.0         # footer block starts about here
 MM = 96 / 25.4                     # px per mm on weasyprint's 96dpi canvas
 
-# Characters allowed outside ASCII: the two authors' names, and nothing else.
-ALLOWED = {"Trần", "Văn", "Tấn", "Khôi", "Lê", "Thành", "Đạt"}
+# Characters allowed outside ASCII: the two authors' names, plus the typographic
+# signs the deck uses instead of bare keyboard substitutes (true minus and
+# multiplication sign).
+NAMES = {"Trần", "Văn", "Tấn", "Khôi", "Lê", "Thành", "Đạt"}
+ALLOWED = set("".join(NAMES)) | {"−", "×"}
 
 
 def walk(box):
@@ -88,7 +98,7 @@ def overlap_area(a, b) -> float:
 
 def main() -> int:
     source = DECK.read_text(encoding="utf-8")
-    doc = HTML(string=source, base_url=str(DECK.parent)).render()
+    doc = HTML(string=typeset(source), base_url=str(DECK.parent)).render()
     sections = source.count('<section class="slide')
     problems = 0
 
@@ -135,13 +145,12 @@ def main() -> int:
         if ord(ch) > 127:
             odd[ch] = odd.get(ch, 0) + 1
     if odd:
-        names = " ".join(ALLOWED)
-        stray = {c: n for c, n in odd.items() if not unicodedata.combining(c) and c not in names}
         described = ", ".join(f"U+{ord(c):04X} {c!r} x{n}" for c, n in sorted(odd.items()))
         print(f"  note non-ASCII present: {described}")
+        stray = {c: n for c, n in odd.items() if c not in ALLOWED}
         if stray:
-            print("  FAIL non-ASCII outside the authors' names: "
-                  + ", ".join(f"U+{ord(c):04X}" for c in stray))
+            print("  FAIL unexplained non-ASCII: "
+                  + ", ".join(f"U+{ord(c):04X} {c!r}" for c in stray))
             problems += 1
 
     print("OK" if problems == 0 else f"{problems} problem(s)")
