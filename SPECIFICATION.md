@@ -171,14 +171,16 @@ if large"), `03_ml_question.ipynb`.
 
 ## 9. Nhật ký sai lệch
 
-Bảng này **cố ý để trống** tại thời điểm đóng băng. Mọi sai lệch so với tài liệu này phải được thêm vào đây
-kèm ngày, lý do, và ảnh hưởng lên kết luận — trước khi báo cáo kết quả bị ảnh hưởng.
+Bảng này ghi lại mọi sai lệch so với tài liệu này, kèm ngày, lý do, và ảnh hưởng lên kết luận — trước khi báo
+cáo kết quả bị ảnh hưởng. Mọi sai lệch đều được ghi tại đây trước khi sửa notebook.
 
 | Ngày | Mục | Sai lệch | Lý do | Ảnh hưởng tới kết luận |
 | --- | --- | --- | --- | --- |
 | 2026-11-26 | §5, ngưỡng Q1 | Ghi ngưỡng là `0,786` → `0,7857` (làm rõ, không đổi quy tắc) | Các giá trị ρ đạt được ở n = 7 là rời rạc: 0,785714 có p = 0,048 ≤ α = 0,05 nên là bậc thấp nhất đạt ngưỡng, còn bậc kế tiếp là 0,821429 (p = 0,0341). Ngưỡng làm tròn `0,786` sẽ loại oan đúng giá trị 0,785714. Sửa cho khớp giá trị chính xác đã ghi trong cùng câu; notebook đã dùng `SPEARMAN_CRIT = 0.7857`. | Không đổi: trị tuyệt đối ρ = 0,5714 thấp hơn cả hai ngưỡng ⇒ Q1 vẫn KHÔNG đạt. |
 | 2026-11-29 | §5 Q3 / ADR-006 D.4 | Ghi rõ `lead` test dùng sai lệch chuẩn nào: ADR-006 D.4–D.5 không nói, notebook dùng wild cluster bootstrap (p = 0,0290) trong khi clustered SE cho p = 0,0001 | Phán quyết phụ thuộc lựa chọn này, và với 6 cluster cả hai đều không đáng tin | Không đổi kết luận: cả hai phương pháp đều cho `lead` có ý nghĩa ⇒ theo bảng D.5 là **Không xác định**. Ghi lại để Q&A không phải suy đoán. |
 | 2026-11-29 | §3 Q3, nguồn World Bank | Bản chạy đầu đọc cache chỉ có GDP 2018–2024 và dân số 2024 (chính output của cell: `GDP years available: ['2018'…'2024']`, `Population years available: ['2024']`), nên `pop` bị điền một giá trị cho mọi năm và `log_gdp` trước 2018 lấy lùi từ 2018 ⇒ p = 0,1870 và verdict "Có đóng góp" | Cache không được kiểm tra độ phủ; đã thêm `_cache_covers_years()` (2010–2024 cho cả GDP và dân số) rồi chạy lại | Verdict đổi thành **Không xác định** (p = 0,0290). Không đổi mẫu (90 ô / 70 ô có dữ liệu sạc / 64 sau lag), không đổi mô hình, không đổi quy tắc §5. |
+| 2026-12-02 | §3 Q2, tập biến | §3 ghi "định danh quốc gia; chỉ số năm" trong tập biến pre-registered, nhưng mô hình chính của `03_ml_question.ipynb` không dùng cả hai: dummy quốc gia chỉ xuất hiện ở lần chạy robustness, chỉ số năm không được đưa vào | Hai biến trễ đã mang gần hết thông tin quốc gia, nên dummy chỉ cải thiện 0,30 pp cho Ridge và 0,008 pp cho booster; chỉ số năm sẽ đưa xu hướng thời gian vào mô hình, đúng thứ mà split theo origin sinh ra để tránh. Notebook đã ghi lý do này tại chỗ | Không đổi kết luận: Q2 vẫn **KHÔNG đạt** (tốt nhất 9,2175 so với ngưỡng 6,2423). Ghi lại vì §7.1 yêu cầu ghi nhật ký trước khi báo cáo kết quả. |
+| 2026-12-02 | §4 Q2, chọn siêu tham số | §4 ghi siêu tham số được chọn bằng `TimeSeriesSplit`; notebook dùng thêm một wrapper `OriginFolds` chia theo **origin** (dựng trên `TimeSeriesSplit`) thay vì chia theo index dòng | Chia theo index cắt ngang một năm origin, nên cùng một năm vừa nằm trong train vừa nằm trong validation. Wrapper chỉ đổi cách chia fold, không đổi lưới siêu tham số | Không đổi kết luận; số fold và kích thước train (6 / 18 / 30 / 42 dòng) đúng như đã kiểm tra lại trên máy sạch. |
 
 ## 10. Tham chiếu
 

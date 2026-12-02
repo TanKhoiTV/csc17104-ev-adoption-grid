@@ -95,7 +95,7 @@ questions:
 | --- | --- | --- | --- |
 | **Q1** | Spearman ρ ≥ 0.7857 in magnitude **and** bootstrap 95 % CI excluding 0, n = 7 | ρ = −0.5714, exact permutation p = 0.2000, CI [−1.0000, 0.3725] | **Not met** — indistinguishable from zero, and the sign is negative, opposite to H1 |
 | **Q2** | Test RMSE at least 1.0 pp below persistence (7.2423 pp → ≤ 6.2423 pp) | Pooled Ridge 9.5196 pp; country-dummy Ridge 9.2175 pp; HistGradientBoosting 13.68 pp | **Not met** — no model beat persistence |
-| **Q3** | Charging coefficient positive, CI excluding 0, conditional on no reverse causality | Not yet computed — design fixed in ADR-006, implementation outstanding | **Pending** |
+| **Q3** | Charging coefficient positive, CI excluding 0, conditional on no reverse causality | Not yet computed — design fixed in ADR-006, implementation outstanding. **Superseded 2026-11-29:** computed in PR #48; lag 21.5670, clustered CI [14.8538, 28.2802], lead significant (wild-cluster bootstrap p = 0.0290) → **Undetermined**. The live result is in [`README.md`](../README.md) and `SPECIFICATION.md` §9. | **Pending** at the time of writing |
 | **Q4** | Report a band, not a point, over a pre-declared assumption set | 2024 band 0.4204 / 0.6245 / 0.8647 Mt CO₂ avoided = 0.109 % / 0.161 % / 0.223 % of national CO₂ | **Computed** |
 
 <!-- AUTHOR TODO (one or two sentences per question, your own words):

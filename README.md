@@ -64,6 +64,70 @@ Rademacher bootstrap can only take 2⁶ = 64 distinct weight vectors, so p moves
 steps of about 0.016. Both values are below 0.05 and the verdict is the same either
 way, so the stored p should be quoted as "just under 0.05", never as an exact number.
 
+## Limitations
+
+**Data.** EDGAR reports one `Transport` sector with aviation, shipping and rail inside
+it, so Q4's "two-wheelers' share of transport" is a stated ceiling rather than a
+measured split. IEA GEVO 2025 has cars EV sales share for 62 countries but only 7 of
+our 8, because Singapore has no rows; that absence is why the Q1 sample is seven and
+the Q2 and Q3 panels are six. Vietnam's cars series holds five years (2018 and
+2021-2024), so it cannot enter Q2, whose features need consecutive years. IEA reports
+shares to two significant figures and Vietnam's 2018 value is 0.0016 %, which sits on
+that rounding floor, so its pace is effectively its 2024 level. World Bank indicators
+are fetched live and the vintage is not pinned (issue #41, item 10); the cache now
+validates coverage, after a population series holding only 2024 flipped the Q3 verdict
+once (`SPECIFICATION.md` §9).
+
+**Methods.** With n = 7 an exact permutation p can only take what the 5,040
+relabellings allow, and the smallest |ρ| reaching 0.05 is 0.7857, the threshold itself.
+Q2's cross-validation has nine forecast origins, so its four folds train on 6, 18, 30
+and 42 rows: the first is thin, and every fold sits in the low-share era while the test
+set covers the 2021-2024 regime. Q3 has six clusters, too few for cluster-robust errors,
+and the Rademacher wild bootstrap has only 2⁶ = 64 distinct weight vectors, so its
+p-values move in steps of about 0.016 and the lead test is coarse by construction. Q2's
+models are linear in the lagged features or gradient-boosted trees fitted on 54 training
+rows; neither is a model of the policy environment.
+
+**Scope.** Questions, sample, variables and verdict rules were frozen in
+`SPECIFICATION.md` before any result, so the seven-country Q1 sample was not widened
+after the reversed sign appeared: that would be sample selection, which §7.1 forbids.
+Everything here is observational. Q1 and Q4 make no causal claim and Q3's verdict is
+undetermined rather than causal. Q4 covers Vietnam alone, and a 2024 snapshot against a
+hypothetical fully electric fleet.
+
+## Future work
+
+Ordered by what would change a conclusion, not by effort.
+
+1. **A road, aviation and shipping split of transport CO₂.** The single change that most
+   improves Q4, because the ceiling becomes a range.
+2. **Current Vietnamese registration counts by segment.** The 22:1 motorbike-to-car
+   ratio is a 2015 registration figure, so the Q4 headline is currently an illustration
+   where it could be a measurement.
+3. **Grid intensity from published scenarios instead of three assumed values.** Issue #39
+   route 1 names the tables (WEO 2026 annex A.3a-c and A.34-36); it needs PDF extraction
+   and a new pinned source, and it would turn Q4's dominant assumption into a citation.
+4. **A 2025-vintage hindcast benchmark for Q2.** Issue #39 route 2 already adopted it:
+   Projection-STEPS stays out of the features and enters only as an error-analysis
+   benchmark, with the leakage distinction written into the notebook.
+5. **A leverage report for Q1.** A leave-one-out jackknife belongs in the appendix as a
+   sensitivity check, never as the headline: at n = 7, deleting one country can move |ρ|
+   across the threshold, so the report has to sit next to the attainable-p values rather
+   than replace them.
+6. **A pinned World Bank vintage**, which would close issue #41 item 10.
+
+## Individual reflection
+
+Each member writes this section. The AI did not draft it, for the same reason it did not
+write the conclusions: the brief grades the reflection as the member's own work, and a
+generated paragraph is the first thing a Q&A can unpick. The four required points are
+difficulties, how they were overcome, what was learned, and how LLM tools were used; the
+entries in [`LLM_USAGE.md`](LLM_USAGE.md) are the evidence for the last point, not a
+substitute for it.
+
+- **Khôi (24120010, Q2 and Q4)** — _to be written by Khôi._
+- **Đạt (24120035, Q1 and Q3)** — _to be written by Đạt._
+
 ## Data
 
 Three public sources. The two spreadsheets are pinned by SHA-256 and downloaded by hand
@@ -130,8 +194,13 @@ failures.
 │   ├── 01_collection_exploration.ipynb
 │   ├── 02_analysis.ipynb      Q1, Q3, Q4
 │   └── 03_ml_question.ipynb   Q2
-└── slides.pdf                 presentation (in progress)
+└── slides.pdf                 presentation
 ```
+
+The slides are generated from source in `slides/`: `deck.html` and `slides.css` hold
+the content and the layout, `figures.py` redraws the four figures, and `check_deck.py`
+fails if a slide overflows the page or a label collides. `slides.pdf` is the rendered
+output, never edited by hand.
 
 ## How to run
 
@@ -208,6 +277,19 @@ Steps 2 and 3 also fetch World Bank indicators live (GDP per capita, population,
 group) and cache them to `data/processed/*.json`, so the first run of each needs network
 access. Access dates are recorded in the notebooks.
 
+**5. Rebuild the slides** (only needed if you change the deck)
+
+```bash
+python slides/figures.py      # redraw the four figures and assert their numbers
+python slides/check_deck.py   # fail on overflow, overlapping labels, stray characters
+weasyprint slides/deck.html slides.pdf
+```
+
+The three steps are ordered: `figures.py` asserts the values it draws against the
+notebooks and against the numbers quoted in `deck.html`, so a stale slide fails the build
+instead of shipping. `check_deck.py` renders the deck headlessly and refuses to pass if a
+slide spills past the page or two labels collide.
+
 ## A note on AI assistance
 
 Every significant use of an LLM is logged in [`LLM_USAGE.md`](LLM_USAGE.md) — the tool,
@@ -226,7 +308,11 @@ Two rules the repo enforces on itself:
 
 | Deliverable | State |
 | --- | --- |
-| Q1, Q2, Q4 code | complete, in review (#40, #43, #44) |
-| Q3 code | not started (#22) |
-| `LLM_USAGE.md` | in review (#30) |
-| `slides.pdf` | not started (#25) |
+| Q1 code | complete, merged in PR #40 |
+| Q2 code | complete, merged in PR #43 |
+| Q3 code | complete, merged in PR #48 |
+| Q4 code | complete, merged in PR #44 |
+| `notebooks/01_collection_exploration.ipynb` | complete, merged in PR #53 |
+| `LLM_USAGE.md` | complete, merged in PR #30 and PR #50 |
+| `README.md`, `SPECIFICATION.md` | complete, Q3 result and deviations merged in PR #51 |
+| `slides.pdf` | complete |
