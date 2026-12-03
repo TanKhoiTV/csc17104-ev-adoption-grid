@@ -104,9 +104,32 @@ def check_deck_quotes() -> None:
     """
     html = (ROOT / "slides" / "deck.html").read_text(encoding="utf-8")
     quoted = {
+        # Q1 robustness rows: the strings the notebook prints, at its precision.
+        # The deck quotes 0.373 because that is the printout; Q1_CI keeps the
+        # full-precision 0.3725 the same table rounds.
+        "Q1 robustness A upper": "[-1.000, 0.373]",
+        "Q1 robustness B rho": "-0.750",
+        "Q1 robustness B upper": "[-1.000, 0.059]",
+        "Q1 robustness C rho": "-0.371",
+        "Q1 robustness D upper": "[-1.000, 0.500]",
+        # Q2 error cuts and MAE, as printed by 03_ml_question.ipynb
+        "Q2 MAE persistence": "5.4971",
+        "Q2 MAE worst": "8.9059",
+        "Q2 cut low": "1.219",
+        "Q2 cut high": "30.685",
+        "Q2 regime early": "6.632",
+        "Q2 regime late": "11.194",
+        # Q4 assumption grid, as printed by 02_analysis.ipynb cell 29
+        "Q4 grid low": "0.481",
+        "Q4 grid central": "0.727",
+        "Q4 grid high": "0.870",
+        # Q3 sample accounting, as printed by 02_analysis.ipynb cell 21
+        "Q3 cells": "90 country-year cells",
+        "Q3 with charging": "70 with charging data",
+        "Q3 after lag": "64 after the one-year lag",
+        # Q1 headline
         "Q1 Spearman r_s": f"{Q1_RHO:.4f}",
         "Q1 exact p": f"{Q1_P:.4f}",
-        "Q1 bootstrap upper": f"{Q1_CI[1]:.4f}",
         "Q1 threshold": f"{Q1_CRIT:.4f}",
         "Q2 persistence": f"{Q2_PERSISTENCE:.4f}",
         "Q2 bar": f"{Q2_BAR:.4f}",
@@ -126,12 +149,15 @@ def check_deck_quotes() -> None:
 
 
 def _check_labels(fig, name: str) -> None:
-    """Fail if any two text objects in the figure overlap.
+    """Fail if text overlaps other text, a scatter marker or a bar.
 
     The deck cannot be eyeballed here, so collisions are caught geometrically:
-    every Text artist is drawn, its window extent is measured, and any pair with
-    overlapping boxes raises. Axes titles and axis labels are excluded because
-    they are laid out by matplotlib's own constraint pass.
+    every Text artist is drawn and its window extent is measured, then checked
+    against the other text objects, against every scatter marker (a marker is
+    its own point in the data, so a label can sit on top of it) and against
+    every bar patch. Axes titles and axis labels are excluded because they are
+    laid out by matplotlib's own constraint pass. Annotation boxes drawn with a
+    bbox are included, which is how the statistics boxes are checked.
     """
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
@@ -145,6 +171,32 @@ def _check_labels(fig, name: str) -> None:
         for tb, bb in boxes[i + 1:]:
             if ba.overlaps(bb):
                 raise AssertionError(f"{name}: labels overlap: {ta!r} and {tb!r}")
+
+    # markers and bars: a label that sits on the data it describes is a collision
+    blocked = []
+    for ax in fig.axes:
+        for coll in ax.collections:
+            get_offsets = getattr(coll, "get_offsets", None)
+            if get_offsets is None:
+                continue
+            get_sizes = getattr(coll, "get_sizes", None)
+            if get_sizes is None:          # LineCollection: errorbar caps, not markers
+                continue
+            sizes = get_sizes()
+            radius = (float(sizes[0]) ** 0.5) / 2 * fig.dpi / 72 if len(sizes) else 0.0
+            for x, y in get_offsets():
+                px, py = ax.transData.transform((x, y))
+                blocked.append((f"marker at ({x:.1f}, {y:.1f})", px - radius, py - radius,
+                                px + radius, py + radius))
+        for patch in ax.patches:
+            bb = patch.get_window_extent(renderer)
+            blocked.append((f"bar at {bb.x0:.0f}px", bb.x0, bb.y0, bb.x1, bb.y1))
+
+    for label, bb in boxes:
+        for what, x0, y0, x1, y1 in blocked:
+            if (min(bb.x1, x1) - max(bb.x0, x0) > 0 and
+                    min(bb.y1, y1) - max(bb.y0, y0) > 0):
+                raise AssertionError(f"{name}: label {label!r} sits on a {what}")
 
 
 # ---------------------------------------------------------------- F1: Q1 ----
@@ -171,7 +223,7 @@ def f1_q1_scatter(ev: pd.DataFrame, em: pd.DataFrame) -> Path:
     # the first two stop being true.
     offsets = {
         "China": (12, 0, "left"), "Germany": (12, 14, "left"),
-        "Japan": (12, -2, "left"), "New Zealand": (0, 8, "center"),
+        "Japan": (12, -2, "left"), "New Zealand": (-20, 0, "right"),
         "Thailand": (-14, -10, "right"), "United States": (0, -18, "center"),
         "Vietnam": (-18, -4, "right"),
     }

@@ -69,9 +69,10 @@ way, so the stored p should be quoted as "just under 0.05", never as an exact nu
 **Data.** EDGAR reports one `Transport` sector with aviation, shipping and rail inside
 it, so Q4's "two-wheelers' share of transport" is a stated ceiling rather than a
 measured split. IEA GEVO 2025 has cars EV sales share for 62 countries but only 7 of
-our 8, because Singapore has no rows; that absence is why the Q1 sample is seven and
-the Q2 and Q3 panels are six. Vietnam's cars series holds five years (2018 and
-2021-2024), so it cannot enter Q2, whose features need consecutive years. IEA reports
+our 8, because Singapore has no rows, which is why the Q1 sample is seven. The Q2 and Q3
+panels are six for a different reason: Vietnam drops out, because its cars series holds
+five years (2018 and 2021-2024) and Q2's features need consecutive years, while Q3 needs
+a charging series that spans the lag. IEA reports
 shares to two significant figures and Vietnam's 2018 value is 0.0016 %, which sits on
 that rounding floor, so its pace is effectively its 2024 level. World Bank indicators
 are fetched live and the vintage is not pinned (issue #41, item 10); the cache now
@@ -106,7 +107,8 @@ Ordered by what would change a conclusion, not by effort.
    where it could be a measurement.
 3. **Grid intensity from published scenarios instead of three assumed values.** Issue #39
    route 1 names the tables (WEO 2026 annex A.3a-c and A.34-36); it needs PDF extraction
-   and a new pinned source, and it would turn Q4's dominant assumption into a citation.
+   and a new pinned source, and it would replace an assumed grid intensity with a cited
+   one, which is the axis a policy reader asks about first.
 4. **A 2025-vintage hindcast benchmark for Q2.** Issue #39 route 2 already adopted it:
    Projection-STEPS stays out of the features and enters only as an error-analysis
    benchmark, with the leakage distinction written into the notebook.
