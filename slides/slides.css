@@ -47,14 +47,13 @@ code { font-family: Consolas, monospace; font-size: 0.9em; background: #eef1f3;
    baseline and never inherit the background of a code span */
 img.math { display: inline-block; }
 
-/* footer: owner + slide number */
+/* footer: the slide number, right-aligned above the rule */
 .foot {
   position: absolute; left: 15mm; right: 15mm; bottom: 4.5mm;
-  display: flex; justify-content: space-between;
+  display: flex; justify-content: flex-end;
   font-size: 18pt; color: #4d5c67;
   border-top: 0.5pt solid #c3ced5; padding-top: 1mm;
 }
-.owner { font-weight: 600; color: #33424d; }
 
 /* ---- title slide ------------------------------------------------------- */
 .title { background: #0b3d5c; color: #fff; display: flex; flex-direction: column; justify-content: center; }
